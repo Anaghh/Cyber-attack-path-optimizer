@@ -1,0 +1,9 @@
+# guards only: these skill-tooling caches were removed from the project.
+# If agent tooling ever recreates them here, keep them out of the repo.
+.agents/
+.taste-skill/
+# OS junk
+.DS_Store
+
+# Local application state
+/data/

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detect — Cyber Attack Path Optimizer</title>
+  <meta name="description" content="IDS sensor placement: backtracking lists the attack routes, then greedy vs exact branch &amp; bound over maximum coverage — an NP-hard problem with its ILP model.">
+  <meta name="theme-color" content="#0B1A2C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.3 20 5.3v6.2c0 5.4-3.4 8.4-8 10-4.6-1.6-8-4.6-8-10V5.3Z' fill='%231D5FD1'/%3E%3Cpath d='M8.2 16V11a3.8 3.8 0 0 1 3.8-3.8h3.8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='3 2.2' fill='none'/%3E%3Ccircle cx='8.2' cy='16.4' r='1.7' fill='%23C8102E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <link rel="stylesheet" href="assets/motion.css">
+</head>
+<body data-page="detect" data-tool="inspect">
+  <div class="app">
+    <aside class="sidenav" data-shell="nav" aria-label="Primary"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page page-fill" id="page" tabindex="-1">
+
+        <header class="page-head">
+          <div>
+            <h1>IDS sensor placement</h1>
+            <p class="page-lead">Sensors can't go everywhere. Backtracking lists the realistic attack routes, then two algorithms compete to watch the most of them with only k sensors — greedy vs exact, maximum coverage, NP-hard.</p>
+          </div>
+          <div class="page-meta" aria-label="Methods and course units">
+            <span class="meta-tag">Backtracking</span><span class="meta-tag">Greedy</span><span class="meta-tag">B&amp;B</span><span class="meta-tag">ILP</span>
+            <span class="meta-unit">Units IV, VI</span>
+          </div>
+        </header>
+
+        <div class="workbench">
+          <section class="map-card" aria-label="Network map">
+            <div class="toolbar">
+              <span class="map-title">Network map <span>6 zones &middot; 17 machines</span></span>
+              <div class="seg" role="radiogroup" aria-label="Clicking a machine will">
+                <span class="seg-label">Click a machine to</span>
+                <button type="button" role="radio" data-tool="inspect" aria-checked="true">Inspect</button>
+                <button type="button" role="radio" data-tool="sensor" aria-checked="false">Add sensor (IDS)</button>
+              </div>
+              <label class="toggle"><input type="checkbox" id="showProb" checked> Show chances</label>
+            </div>
+            <div class="map-stage"><svg id="map" viewBox="0 0 1000 620" role="img" aria-label="Map of the simulated company network"></svg></div>
+            <p class="map-hint">Scroll the map sideways to explore every zone.</p>
+            <ul class="legend" id="legend"></ul>
+          </section>
+
+          <aside class="rail" aria-label="Sensor placement and results">
+            <section class="panel">
+              <h2>Few sensors. Where do they go?</h2>
+              <p>Watch the most attack routes with only k sensors, weighting likely routes more.</p>
+              <label class="ctrl"><span>Sensors</span> <input type="range" id="idsK" min="1" max="4" value="2"><output id="idsKOut">2</output></label>
+              <button class="btn block" id="runIds">Place the sensors</button>
+            </section>
+            <section class="panel result" id="result" aria-live="polite"></section>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/graph.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/defence.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/workbench.js"></script>
+  <script src="js/pages/detect.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* =====================================================================
+   motion.css — the motion layer
+   Product UI answers the pointer and nothing else. No page-load
+   choreography; one calm transition vocabulary, with a full rest under
+   prefers-reduced-motion.
+   ===================================================================== */
+
+/* press feedback: every button answers the pointer */
+.btn:active { transform: scale(0.98); }
+.seg button:active, .tabs button:active { transform: scale(0.98); }
+
+/* rows and cards answer the pointer */
+@media (hover: hover) and (pointer: fine) {
+  .flow-row { will-change: background-color, padding-left; }
+  .machine { transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+  .nav-item { will-change: background-color; }
+}
+
+/* live values ease when the tone changes */
+.chip-live .v { transition: color 220ms var(--ease-out); }
+.riskbar .fill { will-change: width; }
+
+/* reduced motion: everything rests */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:active, .seg button, .tabs button, .chip-live .v,
+  .nav-item, .sidenav, .nav-backdrop, .riskbar .fill, .flow-row, .flow-go {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .sidenav { transform: none; }
+  body.nav-open .sidenav { transform: none; }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview — Cyber Attack Path Optimizer</title>
+  <meta name="description" content="Security posture at a glance: breach chance, the attacker's best route, and the defences applied across the simulated company network.">
+  <meta name="theme-color" content="#0B1A2C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.3 20 5.3v6.2c0 5.4-3.4 8.4-8 10-4.6-1.6-8-4.6-8-10V5.3Z' fill='%231D5FD1'/%3E%3Cpath d='M8.2 16V11a3.8 3.8 0 0 1 3.8-3.8h3.8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='3 2.2' fill='none'/%3E%3Ccircle cx='8.2' cy='16.4' r='1.7' fill='%23C8102E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <link rel="stylesheet" href="assets/motion.css">
+</head>
+<body data-page="overview" data-tool="inspect">
+  <div class="app">
+    <aside class="sidenav" data-shell="nav" aria-label="Primary"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page" id="page" tabindex="-1">
+
+        <header class="page-head">
+          <div>
+            <h1>A company network under attack</h1>
+            <p class="page-lead">The <b id="ovStart">—</b> was hacked through a phishing email and the attacker wants the <b id="ovTarget">—</b>. Predict the attack, then build the defence that stops it: prevent, detect, respond. Prove it with simulation.</p>
+          </div>
+        </header>
+
+        <section class="brief" aria-label="Current security posture">
+          <div class="brief-top">
+            <p class="brief-kicker">Current posture</p>
+            <p class="brief-meta">Monte Carlo &middot; 10,000 trials</p>
+          </div>
+          <div class="brief-grid">
+            <div class="brief-block">
+              <p class="brief-label">Breach chance</p>
+              <p class="brief-number"><span id="ovBreach">—</span><span>%</span></p>
+              <div class="riskbar" id="ovRiskbar">
+                <span class="fill"></span>
+                <span class="mark" title="The console treats a breach chance above 5% as a risk."></span>
+                <span class="mark-label">5%</span>
+              </div>
+              <div class="riskbar-scale"><span>0</span><span>100</span></div>
+              <p class="brief-fine" id="ovRiskNote">—</p>
+            </div>
+
+            <div class="brief-block">
+              <p class="brief-label"><span>The route they take</span><a href="paths.html">Open map &#8594;</a></p>
+              <ol class="chain" id="ovRoute"></ol>
+              <p class="brief-fine" id="ovRouteNote">—</p>
+            </div>
+
+            <div class="brief-block">
+              <p class="brief-label"><span>Blast radius</span><a href="paths.html">See rings &#8594;</a></p>
+              <p class="brief-reach-num"><b id="ovReach">—</b><span id="ovReachOf">of 17 machines</span></p>
+              <div class="dots" id="ovDots" aria-hidden="true"></div>
+              <p class="brief-fine" id="ovReachNote">—</p>
+            </div>
+          </div>
+          <div class="brief-actions">
+            <a class="btn primary" href="report.html">Build the defence plan</a>
+            <button class="btn on-dark" id="ovClear" type="button">Reset scenario</button>
+            <p class="note">Builds the full prevent → detect → respond plan.</p>
+          </div>
+        </section>
+
+        <div class="work-head">
+          <div>
+            <h2>The workbench</h2>
+            <p>Three moves: know the route, cut it, then prove the drop.</p>
+          </div>
+          <a href="lab.html">Algorithm lab &#8594;</a>
+        </div>
+
+        <div class="ov-grid">
+          <section class="ov-flow" aria-label="Workbench steps">
+            <div class="flow-stage">
+              <div class="flow-stage-head">
+                <span class="stage-idx">01</span>
+                <span class="stage-name">Predict</span>
+                <span class="stage-note">Know the route</span>
+              </div>
+              <a class="flow-row" href="paths.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.2" cy="12.8" r="1.7"/><circle cx="12.8" cy="3.2" r="1.7"/><path d="M3.2 11.1V8.2a5 5 0 0 1 5-5h4.6"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Attack paths</b>
+                  <small class="flow-desc">How far they reach, their most likely route, and the quiet route.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">BFS</span><span class="flow-tag">Dijkstra</span><span class="flow-tag">DP</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+
+            <div class="flow-stage">
+              <div class="flow-stage-head">
+                <span class="stage-idx">02</span>
+                <span class="stage-name">Defend</span>
+                <span class="stage-note">Cut the route</span>
+              </div>
+              <a class="flow-row" href="prevent.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.9 13.4 3.9v4.3c0 3.4-2.4 5.4-5.4 6.4-3-1-5.4-3-5.4-6.4V3.9Z"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Prevent</b>
+                  <small class="flow-desc">The best measures for a budget: exact search vs greedy.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">Branch &amp; bound</span><span class="flow-tag">Greedy</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+              <a class="flow-row" href="block.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="7" width="8.8" height="6.9" rx="1.6"/><path d="M5.6 7V5.2a2.4 2.4 0 0 1 4.8 0V7"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Block</b>
+                  <small class="flow-desc">The cheapest lockdown, then Red vs Blue.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">Max-flow</span><span class="flow-tag">Min-cut</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+              <a class="flow-row" href="detect.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 8C3.1 4.7 5.1 3.2 8 3.2s4.9 1.5 6.4 4.8C12.9 11.3 10.9 12.8 8 12.8s-4.9-1.5-6.4-4.8Z"/><circle cx="8" cy="8" r="2"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Detect</b>
+                  <small class="flow-desc">Few sensors, placed to watch the most attack routes.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">Coverage</span><span class="flow-tag">NP-hard</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+              <a class="flow-row" href="respond.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2a4.3 4.3 0 0 1 4.3 4.3v2.8l1.4 2.4H2.3l1.4-2.4V6.5A4.3 4.3 0 0 1 8 2.2Z"/><path d="M6.6 13.3a1.7 1.7 0 0 0 2.8 0"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Respond</b>
+                  <small class="flow-desc">The containment playbook when an alarm fires.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">Min-cut</span><span class="flow-tag">Dijkstra</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+
+            <div class="flow-stage">
+              <div class="flow-stage-head">
+                <span class="stage-idx">03</span>
+                <span class="stage-name">Prove</span>
+                <span class="stage-note">Prove the drop</span>
+              </div>
+              <a class="flow-row" href="report.html">
+                <span class="flow-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13.2V8.6M6.5 13.2V4.8M10 13.2V6.9M13.5 13.2V3.2"/></svg></span>
+                <span class="flow-main">
+                  <b class="flow-name">Simulation &amp; report</b>
+                  <small class="flow-desc">10,000 simulated attacks and the printable defence plan.</small>
+                </span>
+                <span class="flow-tags"><span class="flow-tag">Monte Carlo</span></span>
+                <span class="flow-go" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+          </section>
+
+          <aside class="ov-side">
+            <section class="sheet" aria-label="The network">
+              <div class="sheet-head">
+                <h2>The network</h2>
+                <span class="meta">6 zones &middot; 17 machines</span>
+              </div>
+              <div class="tier-board" id="ovTiers"></div>
+              <p class="note">Red is the attacker's current route; the dark chip is the target. <a href="paths.html">Open the map</a></p>
+            </section>
+
+            <section class="sheet" aria-label="Defence ledger">
+              <div class="sheet-head">
+                <h2>Defence ledger</h2>
+                <span class="meta" id="ovDefCount">0 applied</span>
+              </div>
+              <div id="ovLedger"></div>
+            </section>
+
+            <details class="sheet about">
+              <summary>How this workbench works</summary>
+              <div class="about-body">
+                <p>Every arrow on the map is one attack step, labelled with its real MITRE ATT&amp;CK technique and the chance it works. Each page answers one security question with one algorithm from the course:</p>
+                <ul class="plain">
+                  <li><b>Predict:</b> BFS, Dijkstra on &minus;ln(p), dynamic programming</li>
+                  <li><b>Prevent:</b> best measures for a budget (branch &amp; bound vs greedy)</li>
+                  <li><b>Block:</b> max-flow min-cut for the IPS lockdown</li>
+                  <li><b>Detect:</b> sensor placement (NP-hard, greedy vs exact)</li>
+                  <li><b>Respond:</b> min-cut containment when an alarm fires</li>
+                  <li><b>Prove:</b> Monte Carlo and the printable plan</li>
+                </ul>
+                <p>State carries across pages: apply measures on Prevent and every page, this one included, shows the defended network.</p>
+              </div>
+            </details>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/graph.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/defence.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/pages/overview.js"></script>
+</body>
+</html>

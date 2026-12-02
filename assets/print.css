@@ -1,0 +1,16 @@
+/* =====================================================================
+   print.css — loaded by report.html only
+   Prints the defence plan as a clean document: no shell, no controls.
+   ===================================================================== */
+@media print {
+  body { background: #fff; }
+  .sidenav, .topbar, .page-head, .build-panel, .menu-btn,
+  .nav-backdrop, .skip, .no-print { display: none !important; }
+  .app, .app-main { display: block; }
+  .page { padding: 0; max-width: none; }
+  .report-doc { border: 0; padding: 0; }
+  .report-doc > h2 { font-size: 24px; }
+  .plan, .outcome, .measures li, .tbl tr, .bar { break-inside: avoid; }
+  .bar span, .measures li, .chip.on, .tag.best { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+}

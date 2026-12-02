@@ -1,0 +1,108 @@
+/* =====================================================================
+   map.css — the SVG network map: paper, tiers, arrows, machines
+   Red = attacker, blue = defender (IPS), amber = watcher (IDS).
+   ===================================================================== */
+
+.map-stage svg, .map-mini svg { background: var(--white); }
+
+body[data-tool="harden"] .node { cursor: copy; }
+body[data-tool="sensor"] .node { cursor: crosshair; }
+
+/* paper + tiers */
+.gridline { stroke: #EEF2F6; stroke-width: 1; }
+.band { fill: transparent; }
+.band-alt { fill: rgba(16, 30, 51, 0.027); }
+.tier-line { stroke: #E2E8F0; stroke-width: 1; }
+.band-label {
+  font-size: 13.5px; fill: #66758A; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+}
+.tier-count { fill: #66758A; font-weight: 600; letter-spacing: 0; font-size: 12.5px; }
+
+/* arrows */
+.arrow-base { fill: #8796A8; }
+.arrow-attack { fill: var(--attack); }
+.arrow-alt { fill: #D98A96; }
+.arrow-flow { fill: var(--defend); }
+.edge .hit { stroke: transparent; stroke-width: 13; fill: none; }
+.edge .line { stroke: #94A3B5; stroke-width: 1.3; fill: none; opacity: 0.82; transition: stroke 0.2s, opacity 0.2s, stroke-width 0.2s; }
+.edge:hover .line { stroke: var(--ink); stroke-width: 2.1; opacity: 1; }
+.edge.is-flow .line { stroke: var(--defend); stroke-width: 2.1; opacity: 0.7; }
+.edge.is-alt .line { stroke: #D98A96; stroke-width: 2.3; stroke-dasharray: 6 5; opacity: 0.95; }
+.edge.is-path .line {
+  stroke: var(--attack);
+  stroke-width: 3.6;
+  stroke-dasharray: 10 6;
+  opacity: 1;
+  animation: march 0.9s linear infinite;
+}
+.edge.is-blocked .line { opacity: 0.16; }
+.edge.is-dim .line { opacity: 0.13; }
+@keyframes march { to { stroke-dashoffset: -16; } }
+
+/* edge chance labels */
+.elabel rect { fill: var(--white); stroke: #D5DEE9; stroke-width: 1; }
+.elabel text { font-size: 13px; fill: #4C5D73; font-weight: 600; font-family: var(--mono); }
+.elabel.hot rect { fill: var(--attack); stroke: var(--attack); }
+.elabel.hot text { fill: #fff; }
+.elabel.hidden { display: none; }
+.elabel.mitigated rect { fill: var(--defend-tint); stroke: var(--defend); }
+.elabel.mitigated text { fill: var(--defend-ink); }
+.elabel.mitigated.hot rect { fill: var(--attack); stroke: var(--defend); stroke-width: 2; }
+.elabel.mitigated.hot text { fill: #fff; }
+.edge.is-mitigated .line { stroke-dasharray: 2 3; }
+.edge.is-mitigated.is-path .line { stroke-dasharray: 10 6; }
+
+/* machines */
+.node { cursor: pointer; outline: none; }
+.node .body { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; transition: fill 0.2s, stroke 0.2s, stroke-width 0.2s; }
+.node:hover .body, .node:focus-visible .body { stroke-width: 2.8; }
+.node:focus-visible .body { stroke: var(--defend); }
+.node .abbr { font-size: 12.5px; font-weight: 800; fill: var(--ink); pointer-events: none; letter-spacing: 0.02em; font-family: var(--mono); }
+.node .label {
+  font-size: 16.5px; font-weight: 650; fill: var(--ink); pointer-events: none;
+  paint-order: stroke; stroke: var(--white); stroke-width: 4px; stroke-linejoin: round;
+}
+.node .sub { font-size: 12.5px; fill: var(--muted); pointer-events: none; paint-order: stroke; stroke: var(--white); stroke-width: 4px; }
+.node .target-ring, .node .cut-ring, .node .sensor-ring { fill: none; stroke: none; }
+
+.node.is-explored .body { fill: var(--attack-tint); }
+.node.is-path .body { stroke: var(--attack); stroke-width: 3; }
+.node.is-start .body { fill: var(--attack); stroke: var(--attack); }
+.node.is-start .abbr { fill: #fff; }
+.node.is-target .target-ring { stroke: var(--ink); stroke-width: 2; }
+.node.is-target .body { stroke-width: 2.4; }
+.node.is-hardened .body { fill: var(--defend); stroke: var(--defend); }
+.node.is-hardened .abbr { fill: #fff; }
+.node.is-cut .cut-ring { stroke: var(--defend); stroke-width: 2.4; stroke-dasharray: 4 4; }
+.node.is-sensor .sensor-ring { stroke: var(--sensor); stroke-width: 2.6; stroke-dasharray: 2.5 3.5; }
+.node.is-dim { opacity: 0.26; }
+
+/* badges */
+.badge { display: none; pointer-events: none; }
+.badge.show { display: inline; }
+.badge text { font-size: 11.5px; font-weight: 700; fill: #fff; letter-spacing: 0.02em; }
+.badge-defend rect { fill: var(--defend); }
+.badge-sensor rect { fill: var(--sensor); }
+.badge-greedy rect { fill: var(--white); stroke: var(--sensor); stroke-width: 1.5; }
+.badge-greedy text { fill: var(--sensor); }
+.badge-alarm rect { fill: var(--attack); }
+.node.is-alarm .body { stroke: var(--attack); stroke-width: 4; }
+
+/* legend */
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; flex: 0 0 auto; }
+.lg-start { background: var(--attack); }
+.lg-target { border: 2px solid var(--ink); box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--ink); width: 8px !important; height: 8px !important; }
+.lg-path { height: 0 !important; width: 20px !important; border-radius: 0 !important; border-top: 3px dashed var(--attack); }
+.lg-alt { height: 0 !important; width: 20px !important; border-radius: 0 !important; border-top: 2px dashed #D98A96; }
+.lg-flow { height: 3px !important; width: 20px !important; border-radius: 2px !important; background: var(--defend); }
+.lg-hard { background: var(--defend); }
+.lg-sensor { border: 3px dotted var(--sensor); }
+.lg-mit { width: 24px !important; height: 13px !important; border-radius: 7px !important; background: var(--defend-tint); border: 1px solid var(--defend); }
+
+/* the marching path and transitions rest under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .edge.is-path .line { animation: none; }
+  .bar span, .edge .line, .node .body { transition: none; }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respond — Cyber Attack Path Optimizer</title>
+  <meta name="description" content="An IDS alarm fires: the response playbook computed from the attack graph — what to quarantine, where they may have gone (Dijkstra) and what to isolate (min vertex cut).">
+  <meta name="theme-color" content="#0B1A2C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.3 20 5.3v6.2c0 5.4-3.4 8.4-8 10-4.6-1.6-8-4.6-8-10V5.3Z' fill='%231D5FD1'/%3E%3Cpath d='M8.2 16V11a3.8 3.8 0 0 1 3.8-3.8h3.8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='3 2.2' fill='none'/%3E%3Ccircle cx='8.2' cy='16.4' r='1.7' fill='%23C8102E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/shell.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <link rel="stylesheet" href="assets/motion.css">
+</head>
+<body data-page="respond" data-tool="inspect">
+  <div class="app">
+    <aside class="sidenav" data-shell="nav" aria-label="Primary"></aside>
+    <div class="app-main">
+      <header class="topbar" data-shell="topbar"></header>
+      <main class="page page-fill" id="page" tabindex="-1">
+
+        <header class="page-head">
+          <div>
+            <h1>Alarm response playbook</h1>
+            <p class="page-lead">An alarm went off. Now what? The playbook is computed from the attack graph: what to quarantine, where the attacker may have gone next, and the cheapest set of machines to isolate.</p>
+          </div>
+          <div class="page-meta" aria-label="Methods and course units">
+            <span class="meta-tag">Min-cut</span><span class="meta-tag">Dijkstra</span>
+            <span class="meta-unit">Units IV, V</span>
+          </div>
+        </header>
+
+        <div class="workbench">
+          <section class="map-card" aria-label="Network map">
+            <div class="toolbar">
+              <span class="map-title">Network map <span>6 zones &middot; 17 machines</span></span>
+              <span class="seg-label">Red ring = the alarm &middot; dashed blue rings = isolate</span>
+              <label class="toggle"><input type="checkbox" id="showProb" checked> Show chances</label>
+            </div>
+            <div class="map-stage"><svg id="map" viewBox="0 0 1000 620" role="img" aria-label="Map of the simulated company network"></svg></div>
+            <p class="map-hint">Scroll the map sideways to explore every zone.</p>
+            <ul class="legend" id="legend"></ul>
+          </section>
+
+          <aside class="rail" aria-label="Alarm and playbook">
+            <section class="panel">
+              <h2>An alarm went off. Now what?</h2>
+              <p>The containment plan for one alarmed machine, straight from the min-cut.</p>
+              <label class="ctrl"><span>Alarm on</span> <select id="alarmSel"></select></label>
+              <button class="btn block" id="runRespond">Show the response plan</button>
+            </section>
+            <section class="panel result" id="result" aria-live="polite"></section>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/graph.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/defence.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/workbench.js"></script>
+  <script src="js/pages/respond.js"></script>
+</body>
+</html>

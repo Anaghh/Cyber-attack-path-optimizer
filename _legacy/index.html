@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Attack Path Optimizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tool="inspect">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Cyber Attack Path Optimizer</h1>
+      <p>Predict how an attacker gets in, then build the defence that stops them: prevent, detect, respond. Simulated network only.</p>
+    </div>
+    <div class="scenario">
+      <label>Attacker starts at <select id="startSel"></select></label>
+      <label>Target <select id="targetSel"></select></label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="steps" aria-label="Questions">
+      <h2>Predict the attack</h2>
+      <ol>
+        <li class="step" data-step="blast">
+          <h3>Which machines are in danger?</h3>
+          <p>Everything the attacker can reach within a few hops.</p>
+          <label class="ctrl"><span>Hops</span> <input type="range" id="hopK" min="1" max="6" value="2"><output id="hopKOut">2</output></label>
+          <button id="runBlast">Show blast radius</button>
+        </li>
+        <li class="step" data-step="likely">
+          <h3>What is the most likely way in?</h3>
+          <p>The route with the highest chance that every step works.</p>
+          <button id="runLikely">Find the most likely route</button>
+        </li>
+        <li class="step" data-step="quiet">
+          <h3>What if the attacker stays quiet?</h3>
+          <p>Best route that makes no more noise than the budget.</p>
+          <label class="ctrl"><span>Noise budget</span> <input type="range" id="noiseB" min="3" max="12" value="5"><output id="noiseBOut">5</output></label>
+          <button id="runQuiet">Find the quiet route</button>
+        </li>
+      </ol>
+
+      <h2>Stop the attack</h2>
+      <ol>
+        <li class="step" data-step="prevent">
+          <h3>Which security measures stop it?</h3>
+          <p>The best set of fixes (MFA, patching, segmentation…) for a budget.</p>
+          <label class="ctrl"><span>Budget</span> <input type="range" id="budget" min="3" max="25" value="12"><output id="budgetOut">12</output></label>
+          <button id="runMeasures">Find the best measures</button>
+        </li>
+        <li class="step" data-step="ips">
+          <h3>What is the cheapest lockdown?</h3>
+          <p>Fewest-cost machines to harden (IPS) so the target is unreachable.</p>
+          <div class="pair">
+            <button id="runCut">Find the lockdown</button>
+            <button id="runRedBlue" class="ghost">Play Red vs Blue</button>
+          </div>
+        </li>
+        <li class="step" data-step="ids">
+          <h3>Few IDS sensors. Where do they go?</h3>
+          <p>Watch the most attack routes with only k sensors.</p>
+          <label class="ctrl"><span>Sensors</span> <input type="range" id="idsK" min="1" max="4" value="2"><output id="idsKOut">2</output></label>
+          <button id="runIds">Place the sensors</button>
+        </li>
+        <li class="step" data-step="respond">
+          <h3>An alarm went off. Now what?</h3>
+          <p>Response playbook: what to quarantine, check and isolate.</p>
+          <label class="ctrl"><span>Alarm on</span> <select id="alarmSel"></select></label>
+          <button id="runRespond">Show the response plan</button>
+        </li>
+      </ol>
+
+      <h2>Prove it works</h2>
+      <ol>
+        <li class="step" data-step="mc">
+          <h3>What is the breach chance now?</h3>
+          <p>10,000 simulated attacks, before and after your defences.</p>
+          <button id="runMC">Simulate 10,000 attacks</button>
+        </li>
+        <li class="step" data-step="plan">
+          <h3>Build the full defence plan</h3>
+          <p>Predict, prevent, detect and respond in one report you can print.</p>
+          <button id="runPlan" class="primary">Build the defence plan</button>
+        </li>
+      </ol>
+
+      <h2>Behind the scenes</h2>
+      <div class="extras">
+        <button id="runLab" class="ghost">Compare algorithms</button>
+        <button id="runBench" class="ghost">Benchmark</button>
+        <button id="runCheck" class="ghost">Check correctness</button>
+      </div>
+    </nav>
+
+    <section class="mapwrap">
+      <div class="toolbar">
+        <div class="seg" role="radiogroup" aria-label="Clicking a machine will">
+          <span class="seg-label">Click a machine to</span>
+          <button role="radio" data-tool="inspect" aria-checked="true">Inspect</button>
+          <button role="radio" data-tool="harden" aria-checked="false">Harden (IPS)</button>
+          <button role="radio" data-tool="sensor" aria-checked="false">Add sensor (IDS)</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="showProb" checked> Show chances</label>
+        <button id="clearDef" class="ghost small">Clear defences</button>
+      </div>
+      <svg id="map" viewBox="0 0 1000 620" role="img" aria-label="Map of the simulated company network"></svg>
+      <div class="live" id="live" aria-live="polite"></div>
+      <ul class="legend">
+        <li><i class="lg-start"></i>Hacked machine</li>
+        <li><i class="lg-target"></i>Target</li>
+        <li><i class="lg-path"></i>Attack route</li>
+        <li><i class="lg-alt"></i>Other route</li>
+        <li><i class="lg-flow"></i>Flow / routes considered</li>
+        <li><i class="lg-hard"></i>Hardened (IPS)</li>
+        <li><i class="lg-sensor"></i>IDS sensor</li>
+        <li><i class="lg-mit"></i>Weakened by a measure</li>
+      </ul>
+    </section>
+
+    <aside class="result" id="result" aria-live="polite"></aside>
+  </main>
+
+  <script src="js/graph.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/defence.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
